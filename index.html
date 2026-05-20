@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planejamento de Treinos</title>
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans antialiased p-6 md:p-10">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const initialSchedule = [
+            { id: 1, name: 'Segunda-feira', focus: 'Costas, Bíceps, Panturrilha e Abdômen', exercises: [
+                { name: 'Barras Fixas', sets: 3, reps: '15' },
+                { name: 'Remada Curvada com Barra', sets: 3, reps: '10-12' },
+                { name: 'Pulldown com corda', sets: 3, reps: '12-15' },
+                { name: 'Rosca Direta', sets: 3, reps: '10-12' },
+                { name: 'Elevação de Panturrilha em Pé', sets: 4, reps: '15-20' },
+                { name: 'Prancha Isométrica', sets: 3, reps: '45-60s' }
+            ]},
+            { id: 2, name: 'Terça-feira', focus: 'A Definir', exercises: [] },
+            { id: 3, name: 'Quarta-feira', focus: 'Pernas (Frente), Peito, Tríceps e Abdômen', exercises: [
+                { name: 'Barras Fixas', sets: 3, reps: '15' },
+                { name: 'Agachamento Livre ou Leg Press 45º', sets: 4, reps: '8-10' },
+                { name: 'Cadeira Extensora', sets: 3, reps: '12-15' },
+                { name: 'Supino Reto', sets: 4, reps: '8-10' },
+                { name: 'Crucifixo', sets: 3, reps: '12' },
+                { name: 'Tríceps Pulley ou Testa', sets: 3, reps: '10-12' },
+                { name: 'Abdominal Infra', sets: 3, reps: '15' }
+            ]},
+            { id: 4, name: 'Quinta-feira', focus: 'A Definir', exercises: [] },
+            { id: 5, name: 'Sexta-feira', focus: 'Pernas (Trás), Ombros e Abdômen', exercises: [
+                { name: 'Barras Fixas', sets: 3, reps: '15' },
+                { name: 'Stiff ou Levantamento Terra Romeno', sets: 4, reps: '10-12' },
+                { name: 'Cadeira ou Mesa Flexora', sets: 3, reps: '12-15' },
+                { name: 'Desenvolvimento com Halteres/Barra', sets: 3, reps: '8-10' },
+                { name: 'Elevação Lateral', sets: 4, reps: '12-15' },
+                { name: 'Abdominal Supra com peso', sets: 3, reps: '15' }
+            ]},
+            { id: 6, name: 'Sábado', focus: 'A Definir', exercises: [] },
+            { id: 7, name: 'Domingo', focus: 'A Definir', exercises: [] },
+        ];
+
+        function WorkoutApp() {
+            const [schedule, setSchedule] = useState(initialSchedule);
+
+            return (
+                <div class="max-w-4xl mx-auto">
+                    <header class="mb-8">
+                        <h1 class="text-3xl font-bold text-gray-900 mb-2">Meu Planejamento de Treinos</h1>
+                        <p class="text-gray-600">Rotina baseada em treinos de Segunda, Quarta e Sexta com aberturas para outros dias.</p>
+                    </header>
+
+                    <div class="space-y-6">
+                        {schedule.map(day => (
+                            <div key={day.id} class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                                <div class={`px-6 py-4 border-b border-gray-100 ${day.exercises.length > 0 ? 'bg-blue-50' : 'bg-gray-50'}`}>
+                                    <h2 class="text-xl font-semibold text-gray-800">{day.name}</h2>
+                                    {day.focus && <p class="text-sm text-gray-500 mt-1">Foco: {day.focus}</p>}
+                                </div>
+                                
+                                <div class="p-6">
+                                    {day.exercises.length > 0 ? (
+                                        <div class="overflow-x-auto">
+                                            <table class="w-full text-left border-collapse">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="pb-3 font-semibold text-gray-600 border-b border-gray-200">Exercício</th>
+                                                        <th class="pb-3 font-semibold text-gray-600 border-b border-gray-200 w-24">Séries</th>
+                                                        <th class="pb-3 font-semibold text-gray-600 border-b border-gray-200 w-32">Repetições</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {day.exercises.map((ex, index) => (
+                                                        <tr key={index} class="hover:bg-gray-50">
+                                                            <td class="py-3 border-b border-gray-100 text-gray-800">{ex.name}</td>
+                                                            <td class="py-3 border-b border-gray-100 text-gray-600">{ex.sets}</td>
+                                                            <td class="py-3 border-b border-gray-100 text-gray-600">{ex.reps}</td>
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    ) : (
+                                        <div class="text-center py-6">
+                                            <p class="text-gray-400 mb-4">Nenhum treino programado para este dia.</p>
+                                            <button class="bg-white border border-gray-300 text-gray-600 px-4 py-2 rounded shadow-sm hover:bg-gray-50 transition-colors text-sm font-medium">
+                                                + Adicionar Treino
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<WorkoutApp />);
+    </script>
+</body>
+</html>
